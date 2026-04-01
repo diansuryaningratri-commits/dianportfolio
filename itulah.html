@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dian Suryaning Ratri | Brand & Partnership Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Inisialisasi Tema (Mencegah kilatan putih saat refresh di Dark Mode) -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#FACC15', // Kuning elegan
+                        dark: '#0A0A0A',
+                        darker: '#050505',
+                        light: '#FAFAFA',
+                        ig: '#E1306C',
+                        tiktok: '#00F2FE',
+                        youtube: '#FF0000'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Highlight Text */
+        .hl {
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+            z-index: 1;
+        }
+        .hl::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            left: -2%;
+            width: 104%;
+            height: 40%;
+            background-color: #FACC15;
+            z-index: -1;
+            transform: skewX(-15deg);
+            transition: height 0.3s ease;
+        }
+        .dark .hl::after { background-color: #A16207; }
+        .hl:hover::after { height: 80%; }
+
+        /* Bento Box / Glassmorphism */
+        .bento-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .dark .bento-card {
+            background: rgba(25, 25, 25, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .dark .bento-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Page Transitions */
+        .page { 
+            display: none; 
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .page.active { 
+            display: block; 
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Timeline */
+        .timeline-dot {
+            width: 12px; height: 12px;
+            background: #FACC15;
+            border-radius: 50%;
+            position: absolute;
+            left: -6px; top: 6px;
+            box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2);
+        }
+
+        .hero-img {
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+            transition: transform 0.5s ease;
+        }
+        .hero-img:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="bg-light dark:bg-dark text-gray-900 dark:text-gray-100 antialiased selection:bg-brand selection:text-black transition-colors duration-300">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-light/80 dark:bg-dark/80 backdrop-blur-xl border-b border-gray-200 dark:border-white/10 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4 cursor-pointer group" onclick="showPage('home-page')">
+                <div class="w-12 h-12 bg-black dark:bg-white rounded-full flex items-center justify-center group-hover:bg-brand transition-colors">
+                    <span class="text-white dark:text-black font-sans font-black text-xl">DR</span>
+                </div>
+                <div class="hidden sm:block">
+                    <span class="font-bold text-sm tracking-widest uppercase block leading-tight">Dian S.</span>
+                    <span class="text-[10px] opacity-60 uppercase tracking-widest block">Portfolio</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-6 text-sm font-medium">
+                    <a href="#about" class="nav-link hover:text-brand transition-colors">About</a>
+                    <a href="#experience" class="nav-link hover:text-brand transition-colors">Experience</a>
+                    <a href="#works" class="nav-link hover:text-brand transition-colors">Works</a>
+                    <a href="#socials" class="nav-link hover:text-brand transition-colors">Content</a>
+                </div>
+                <div class="flex gap-4 border-l border-gray-300 dark:border-gray-700 pl-6">
+                    <a href="https://www.linkedin.com/in/diansuryaning" target="_blank" class="hover:text-blue-600 transition-colors"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                    <a href="https://www.instagram.com/dailifeporto/" target="_blank" class="hover:text-pink-500 transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <button onclick="toggleTheme()" class="hover:text-brand transition-colors" aria-label="Toggle Theme">
+                        <i id="theme-icon" class="fa-solid fa-moon text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= MAIN LANDING PAGE ================= -->
+    <main id="home-page" class="page active">
+        
+        <!-- HERO SECTION -->
+        <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6 overflow-hidden">
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-brand/5 dark:bg-brand/10 rounded-bl-full -z-10 blur-3xl"></div>
+
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="inline-block px-4 py-2 rounded-full border border-gray-200 dark:border-gray-800 text-xs font-bold uppercase tracking-widest">
+                        🚀 Brand Partnership & Content Creator
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl leading-tight">
+                        I connect <span class="hl italic">Ideas</span>, <br>
+                        Strategies, and <br>
+                        Impactful <span class="hl">Collaborations.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 max-w-xl font-light leading-relaxed">
+                        Results-driven Communication Management student with hands-on experience in social media strategy, brand marketing, and partnership acquisition. <span class="font-semibold text-black dark:text-white">I think strategically like a brand strategist and act agilely like a reliable partner seeker.</span>
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#works" class="nav-link bg-black dark:bg-white text-white dark:text-black px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-brand hover:text-black transition-all">
+                            View Selected Works
+                        </a>
+                        <a href="mailto:dian.suryaningratri@gmail.com" class="border border-black dark:border-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 relative">
+                    <!-- FOTO HEADLINE PRIBADI DI SINI -->
+                    <img src="Dian Headline Picture.jpg" class="w-full max-w-sm mx-auto hero-img drop-shadow-2xl rounded-3xl object-cover aspect-[4/5]" alt="Dian Profile">
+                    
+                    <!-- Floating Stats Badge -->
+                    <div class="absolute bottom-10 -left-6 md:-left-10 bg-white dark:bg-zinc-900 p-4 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-800 flex items-center gap-4">
+                        <div class="text-3xl text-brand"><i class="fa-solid fa-bolt"></i></div>
+                        <div>
+                            <p class="text-2xl font-black serif">155%</p>
+                            <p class="text-[10px] uppercase font-bold opacity-60">Engagement Boost</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & EDUCATION (BENTO GRID) -->
+        <section id="about" class="py-24 px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-16 flex items-end justify-between">
+                    <h2 class="text-4xl md:text-5xl font-black"><span class="italic font-light">The</span> <span class="hl">Foundation.</span></h2>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="bento-card p-8 lg:col-span-2 flex flex-col justify-center">
+                        <div class="w-12 h-12 bg-brand/20 text-brand rounded-full flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Universitas Padjadjaran</h3>
+                        <p class="text-sm font-bold uppercase tracking-widest opacity-50 mb-4">Aug 2023 – Jun 2027 (Expected)</p>
+                        <p class="font-light leading-relaxed mb-6">
+                            Undergraduate Communication Management, Faculty of Communication. <br>
+                            Passionate about bridging technology and society, aiming to bring creative marketing strategies that make tech innovations more accessible.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-200 dark:bg-gray-800 px-3 py-1 rounded-full">Persuasive Comm.</span>
+                            <span class="text-xs bg-gray-200 dark:bg-gray-800 px-3 py-1 rounded-full">Digital Media Mgt.</span>
+                            <span class="text-xs bg-gray-200 dark:bg-gray-800 px-3 py-1 rounded-full">Consumer Behaviour</span>
+                        </div>
+                    </div>
+
+                    <div class="bento-card p-8 bg-gradient-to-br from-zinc-900 to-black text-white dark:border-gray-800">
+                        <h3 class="text-2xl font-bold mb-6 text-brand serif italic">Core Arsenal</h3>
+                        <ul class="space-y-4 font-light text-sm">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand"></i> Personalized Branding</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand"></i> Sponsorship & Partnership</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand"></i> Market Research</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand"></i> Social Media Strategy</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand"></i> Content Creation</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-brand"></i> Graphic Design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK EXPERIENCE TIMELINE -->
+        <section id="experience" class="py-24 px-6 bg-white dark:bg-[#080808] border-y border-gray-100 dark:border-gray-900">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-16">
+                <div class="lg:col-span-4 lg:sticky lg:top-32 self-start">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6"><span class="italic font-light">Professional</span><br><span class="hl">Journey.</span></h2>
+                    <p class="font-light opacity-70 mb-8">Pengalaman langsung di dunia nyata, dari memimpin strategi marketing di ekosistem Startup AI hingga mengelola Partnership berskala besar.</p>
+                </div>
+                
+                <div class="lg:col-span-8">
+                    <div class="relative border-l border-gray-200 dark:border-gray-800 pl-8 space-y-12">
+                        <div class="relative group">
+                            <div class="timeline-dot group-hover:scale-150 transition-transform"></div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand mb-2 block">Jan 2025 – Present</span>
+                            <h3 class="text-2xl font-black serif mb-1">Chief Marketing Officer</h3>
+                            <h4 class="text-lg font-medium opacity-80 mb-4">PT ChatCraft Indonesia</h4>
+                            <p class="font-light text-sm opacity-70 leading-relaxed">
+                                Memimpin strategi pemasaran untuk ChatCraft, asisten berbasis AI yang membantu bisnis mengotomatisasi layanan pelanggan dan penjualan.
+                            </p>
+                        </div>
+
+                        <div class="relative group">
+                            <div class="timeline-dot group-hover:scale-150 transition-transform"></div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand mb-2 block">Feb 2024 – Present</span>
+                            <h3 class="text-2xl font-black serif mb-1">Partnership & Sponsorship Coordinator</h3>
+                            <h4 class="text-lg font-medium opacity-80 mb-4">TEDxPadjadjaran</h4>
+                            <p class="font-light text-sm opacity-70 leading-relaxed">
+                                Membangun kolaborasi strategis dengan berbagai brand, berhasil mengakuisisi sponsor utama seperti Gojek dan Bank BJB senilai lebih dari Rp20.000.000.
+                            </p>
+                        </div>
+
+                        <div class="relative group">
+                            <div class="timeline-dot group-hover:scale-150 transition-transform"></div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand mb-2 block">Jan 2024 – Dec 2024</span>
+                            <h3 class="text-2xl font-black serif mb-1">Social Media Strategist</h3>
+                            <h4 class="text-lg font-medium opacity-80 mb-4">English Speaking Union (ESU)</h4>
+                            <p class="font-light text-sm opacity-70 leading-relaxed">
+                                Meningkatkan visibilitas *brand* organisasi melalui pembuatan konten Reels dan interaksi visual di Instagram.
+                            </p>
+                        </div>
+
+                        <div class="relative group">
+                            <div class="timeline-dot group-hover:scale-150 transition-transform"></div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand mb-2 block">Sep 2023 – Dec 2023</span>
+                            <h3 class="text-2xl font-black serif mb-1">Social Media Specialist</h3>
+                            <h4 class="text-lg font-medium opacity-80 mb-4">ShARE Unpad</h4>
+                            <p class="font-light text-sm opacity-70 leading-relaxed">
+                                Mengeksekusi kampanye konten edukatif dan inspiratif yang berujung pada peningkatan metrik engagement Rate sebesar 155%.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO / SELECTED WORKS GRID -->
+        <section id="works" class="py-24 px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-black mb-4">Selected <span class="hl italic">Works.</span></h2>
+                    <p class="font-light opacity-60">Klik kartu di bawah ini untuk melihat detail *case study* & desain.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+                    
+                    <!-- WORK: TEDx (Warna Merah) -->
+                    <div onclick="showPage('detail-tedx')" class="bento-card overflow-hidden cursor-pointer group flex flex-col h-full">
+                        <div class="h-64 bg-zinc-200 dark:bg-zinc-800 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors z-10"></div>
+                            <img src="TEDx Project.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 object-top" alt="TEDx Project">
+                            <div class="absolute bottom-4 left-4 z-20">
+                                <span class="bg-brand text-black text-[10px] font-black uppercase px-3 py-1 rounded-sm">Partnership</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex-1 flex flex-col">
+                            <h3 class="text-2xl font-black serif mb-3 group-hover:text-brand transition-colors">TEDxPadjadjaran</h3>
+                            <p class="text-sm font-light opacity-70 mb-6 flex-1">Strategi akuisisi B2B sponsorship yang sukses mendatangkan Gojek & BJB dengan total *deal* Rp20jt+.</p>
+                            <div class="flex justify-between items-center text-xs font-bold uppercase tracking-widest border-t border-gray-200 dark:border-gray-800 pt-4">
+                                <span>Read Case</span>
+                                <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WORK: SHARE (Future Leaders) -->
+                    <div onclick="showPage('detail-share')" class="bento-card overflow-hidden cursor-pointer group flex flex-col h-full">
+                        <div class="h-64 bg-zinc-200 dark:bg-zinc-800 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors z-10"></div>
+                            <img src="ShARE Project.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="ShARE Project">
+                            <div class="absolute bottom-4 left-4 z-20">
+                                <span class="bg-brand text-black text-[10px] font-black uppercase px-3 py-1 rounded-sm">Social Media</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex-1 flex flex-col">
+                            <h3 class="text-2xl font-black serif mb-3 group-hover:text-brand transition-colors">ShARE Media Revamp</h3>
+                            <p class="text-sm font-light opacity-70 mb-6 flex-1">Transformasi visual dan narasi *copywriting* yang berujung pada lonjakan engagement 155%.</p>
+                            <div class="flex justify-between items-center text-xs font-bold uppercase tracking-widest border-t border-gray-200 dark:border-gray-800 pt-4">
+                                <span>Read Case</span>
+                                <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WORK: BASAKITO -->
+                    <div onclick="showPage('detail-basakito')" class="bento-card overflow-hidden cursor-pointer group flex flex-col h-full">
+                        <div class="h-64 bg-zinc-200 dark:bg-zinc-800 relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute inset-0 bg-black/50 group-hover:bg-black/20 transition-colors z-10"></div>
+                            <img src="💥𝐁𝐔𝐒𝐈𝐍𝐄𝐒𝐒 𝐂𝐀𝐒𝐄 𝐂𝐎𝐌𝐏𝐄𝐓𝐈𝐓𝐈𝐎𝐍 𝐈𝐘𝐑𝐄𝐅 𝟐𝟎𝟐𝟒 𝐈𝐒 𝐍𝐎𝐖 𝐎𝐏𝐄𝐍 𝐅𝐎.jpg" class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="BasaKito App">
+                            <h3 class="text-4xl font-black text-white z-20 opacity-90 group-hover:scale-110 transition-transform">BasaKito</h3>
+                            <div class="absolute bottom-4 left-4 z-20">
+                                <span class="bg-brand text-black text-[10px] font-black uppercase px-3 py-1 rounded-sm">Business Plan</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex-1 flex flex-col">
+                            <h3 class="text-2xl font-black serif mb-3 group-hover:text-brand transition-colors">BasaKito SuperApp</h3>
+                            <p class="text-sm font-light opacity-70 mb-6 flex-1">Ideasi aplikasi pelestarian bahasa lokal dengan GTM & Partnership strategi. Juara 2 TEChampions.</p>
+                            <div class="flex justify-between items-center text-xs font-bold uppercase tracking-widest border-t border-gray-200 dark:border-gray-800 pt-4">
+                                <span>Read Case</span>
+                                <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NEW WORK: LOGOFOLIO -->
+                    <div onclick="showPage('detail-logofolio')" class="bento-card overflow-hidden cursor-pointer group flex flex-col h-full">
+                        <div class="h-64 bg-zinc-200 dark:bg-zinc-800 relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors z-10"></div>
+                            <img src="Logofolio.png" class="absolute inset-0 w-full h-full object-contain bg-white group-hover:scale-110 transition-all duration-700" alt="Logofolio">
+                            <div class="absolute bottom-4 left-4 z-20">
+                                <span class="bg-brand text-black text-[10px] font-black uppercase px-3 py-1 rounded-sm">Graphic Design</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex-1 flex flex-col">
+                            <h3 class="text-2xl font-black serif mb-3 group-hover:text-brand transition-colors">Logofolio Archive</h3>
+                            <p class="text-sm font-light opacity-70 mb-6 flex-1">Kumpulan karya desain logo kreatif yang telah saya buat untuk berbagai project dan *brand*.</p>
+                            <div class="flex justify-between items-center text-xs font-bold uppercase tracking-widest border-t border-gray-200 dark:border-gray-800 pt-4">
+                                <span>View Logos</span>
+                                <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SOCIAL MEDIA CREATOR SECTION -->
+        <section id="socials" class="py-24 px-6 bg-gray-50 dark:bg-[#0A0A0A] border-y border-gray-200 dark:border-gray-900">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black mb-4">Content <span class="hl italic">Creator.</span></h2>
+                    <p class="font-light opacity-60 max-w-2xl mx-auto">Di luar kegiatan akademis dan profesional, saya aktif ngonten membagikan keseharian, insight, dan portofolio kreatif di berbagai *platform* digital.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Instagram Preview -->
+                    <a href="https://www.instagram.com/dailifeporto/" target="_blank" class="bento-card p-6 flex flex-col items-center text-center group hover:bg-gradient-to-br hover:from-purple-50 hover:to-pink-50 dark:hover:from-purple-900/20 dark:hover:to-pink-900/20">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 p-1 mb-4 group-hover:scale-110 transition-transform">
+                            <div class="bg-white dark:bg-dark w-full h-full rounded-full flex items-center justify-center text-2xl">
+                                <i class="fa-brands fa-instagram bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 bg-clip-text text-transparent"></i>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-lg">Instagram</h4>
+                        <p class="text-sm opacity-60 mb-6">@dailifeporto</p>
+                        
+                        <!-- Mockup Grid (Diperbarui dengan gambar terlampir) -->
+                        <div class="w-full grid grid-cols-3 gap-2 opacity-80 group-hover:opacity-100 transition-opacity">
+                            <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-md overflow-hidden"><img src="💥𝐁𝐔𝐒𝐈𝐍𝐄𝐒𝐒 𝐂𝐀𝐒𝐄 𝐂𝐎𝐌𝐏𝐄𝐓𝐈𝐓𝐈𝐎𝐍 𝐈𝐘𝐑𝐄𝐅 𝟐𝟎𝟐𝟒 𝐈𝐒 𝐍𝐎𝐖 𝐎𝐏𝐄𝐍 𝐅𝐎.jpg" class="w-full h-full object-cover" alt="IG Post 1"></div>
+                            <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-md overflow-hidden"><img src="MT IZZA WRAPP.jpg" class="w-full h-full object-cover object-top" alt="IG Post 2"></div>
+                            <div class="aspect-square bg-gray-200 dark:bg-gray-800 rounded-md overflow-hidden"><img src="Officially a part of #GoogleStudentAmbassadorHonestly can’t even imagine how I could even be acc.jpg" class="w-full h-full object-cover" alt="IG Post 3"></div>
+                        </div>
+                        <span class="mt-6 text-xs font-bold uppercase tracking-widest flex items-center gap-2 group-hover:text-pink-500">Visit Profile <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+
+                    <!-- TikTok Preview -->
+                    <a href="#" target="_blank" class="bento-card p-6 flex flex-col items-center text-center group hover:bg-gradient-to-br hover:from-gray-100 hover:to-gray-200 dark:hover:bg-zinc-900">
+                        <div class="w-16 h-16 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(0,242,254,0.5)]">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </div>
+                        <h4 class="font-bold text-lg">TikTok</h4>
+                        <p class="text-sm opacity-60 mb-6">Short-form Video Content</p>
+                        
+                        <!-- Mockup Video -->
+                        <div class="w-full grid grid-cols-2 gap-2 opacity-80 group-hover:opacity-100 transition-opacity">
+                            <div class="aspect-[9/16] bg-gray-200 dark:bg-gray-800 rounded-md relative overflow-hidden">
+                                <img src="Dian Headline Picture.jpg" class="w-full h-full object-cover opacity-60" alt="TikTok">
+                                <i class="fa-solid fa-play absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/80"></i>
+                            </div>
+                            <div class="aspect-[9/16] bg-gray-200 dark:bg-gray-800 rounded-md relative overflow-hidden">
+                                <img src="TEDx Project.jpg" class="w-full h-full object-cover opacity-60" alt="TikTok">
+                                <i class="fa-solid fa-play absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/80"></i>
+                            </div>
+                        </div>
+                        <span class="mt-6 text-xs font-bold uppercase tracking-widest flex items-center gap-2 group-hover:text-[#00F2FE]">Watch Videos <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+
+                    <!-- YouTube Preview -->
+                    <a href="#" target="_blank" class="bento-card p-6 flex flex-col items-center text-center group hover:bg-gradient-to-br hover:from-red-50 hover:to-white dark:hover:from-red-900/10 dark:hover:to-black">
+                        <div class="w-16 h-16 rounded-full bg-red-600 text-white flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h4 class="font-bold text-lg">YouTube</h4>
+                        <p class="text-sm opacity-60 mb-6">Vlogs & Insightful Talks</p>
+                        
+                        <!-- Mockup Thumbnails -->
+                        <div class="w-full flex flex-col gap-3 opacity-80 group-hover:opacity-100 transition-opacity">
+                            <div class="w-full aspect-video bg-gray-200 dark:bg-gray-800 rounded-md relative overflow-hidden">
+                                <img src="ShARE Project.jpg" class="w-full h-full object-cover" alt="YT Thumb">
+                                <span class="absolute bottom-1 right-1 bg-black text-white text-[10px] px-1 rounded">10:45</span>
+                            </div>
+                            <div class="w-full h-12 bg-gray-200 dark:bg-gray-800 rounded-md relative overflow-hidden flex">
+                                <img src="TEDx Project.jpg" class="w-1/3 h-full object-cover" alt="YT Thumb">
+                                <div class="p-2 flex-1 text-left">
+                                    <div class="h-2 w-full bg-gray-300 dark:bg-gray-700 rounded mb-1"></div>
+                                    <div class="h-2 w-1/2 bg-gray-300 dark:bg-gray-700 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="mt-6 text-xs font-bold uppercase tracking-widest flex items-center gap-2 group-hover:text-red-600">Subscribe <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= DETAIL PAGES ================= -->
+
+    <!-- DETAIL: TEDx -->
+    <main id="detail-tedx" class="page pt-32 px-6 pb-32 min-h-screen">
+        <div class="max-w-4xl mx-auto">
+            <button onclick="showPage('home-page')" class="mb-12 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-gray-300 dark:border-gray-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Portfolio
+            </button>
+            
+            <span class="text-brand font-bold uppercase tracking-widest text-sm mb-4 block">Sponsorship & Partnership</span>
+            <h2 class="text-5xl lg:text-7xl font-black serif mb-8">TEDx<span class="hl">Padjadjaran</span></h2>
+            
+            <img src="TEDx Project.jpg" class="w-full rounded-2xl shadow-2xl mb-12 object-cover object-top max-h-[500px]" alt="TEDx Project">
+
+            <div class="prose prose-lg dark:prose-invert max-w-none font-light">
+                <p class="text-xl leading-relaxed opacity-80 mb-10">
+                    Sebagai Partnership & Sponsorship Coordinator, tantangan utamanya adalah meyakinkan korporat besar untuk berinvestasi pada ide dan *brand value* TEDxPadjadjaran.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-gray-50 dark:bg-zinc-900 p-8 rounded-2xl">
+                        <h4 class="font-bold text-xl mb-4 font-sans">The Action</h4>
+                        <ul class="space-y-3 opacity-80 text-sm">
+                            <li>• Melakukan kurasi data calon mitra potensial (Market Research).</li>
+                            <li>• Menyusun proposal dan deck presentasi yang disesuaikan (*Personalized Branding*).</li>
+                            <li>• Melakukan negosiasi *B2B* secara langsung.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-brand/10 dark:bg-brand/5 border border-brand/20 p-8 rounded-2xl">
+                        <h4 class="font-bold text-xl mb-4 text-brand font-sans">The Result</h4>
+                        <div class="text-4xl font-black serif mb-2">Rp 20.000.000+</div>
+                        <p class="opacity-80 text-sm">Dana akuisisi sponsor berhasil diamankan, dengan mitra utama seperti <strong>Gojek</strong> dan <strong>Bank BJB</strong>, memastikan acara berjalan melampaui target pendanaan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- DETAIL: SHARE -->
+    <main id="detail-share" class="page pt-32 px-6 pb-32 min-h-screen">
+        <div class="max-w-4xl mx-auto">
+            <button onclick="showPage('home-page')" class="mb-12 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-gray-300 dark:border-gray-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Portfolio
+            </button>
+            
+            <span class="text-brand font-bold uppercase tracking-widest text-sm mb-4 block">Social Media Strategy</span>
+            <h2 class="text-5xl lg:text-7xl font-black serif mb-8">ShARE <span class="hl">Unpad.</span></h2>
+            
+            <img src="ShARE Project.jpg" class="w-full rounded-2xl shadow-2xl mb-12 object-cover max-h-[500px]" alt="ShARE Project - Future Leaders">
+            
+            <div class="prose prose-lg dark:prose-invert max-w-none font-light">
+                <p class="text-xl leading-relaxed opacity-80 mb-10">
+                    Meningkatkan presensi digital organisasi nirlaba mahasiswa internasional (ShARE) dengan mengubah *chaos* visual menjadi sebuah *clarity* narasi untuk Future Leaders.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-xl">
+                        <div class="text-3xl text-brand mb-2"><i class="fa-solid fa-pen-nib"></i></div>
+                        <h5 class="font-bold mb-2">Content Calendar</h5>
+                        <p class="text-xs opacity-70">Manajemen jadwal dan konsistensi posting rutin harian.</p>
+                    </div>
+                    <div class="p-6 border border-gray-200 dark:border-gray-800 rounded-xl">
+                        <div class="text-3xl text-brand mb-2"><i class="fa-solid fa-video"></i></div>
+                        <h5 class="font-bold mb-2">InstaReels & Stories</h5>
+                        <p class="text-xs opacity-70">Fokus pada konten video pendek interaktif.</p>
+                    </div>
+                    <div class="p-6 bg-brand text-black rounded-xl">
+                        <div class="text-3xl mb-2"><i class="fa-solid fa-chart-line"></i></div>
+                        <h5 class="font-bold mb-2">+155%</h5>
+                        <p class="text-xs opacity-80 font-bold">Total Peningkatan Engagement</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- DETAIL: BASAKITO -->
+    <main id="detail-basakito" class="page pt-32 px-6 pb-32 min-h-screen">
+        <div class="max-w-4xl mx-auto">
+            <button onclick="showPage('home-page')" class="mb-12 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-gray-300 dark:border-gray-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Portfolio
+            </button>
+            
+            <span class="text-brand font-bold uppercase tracking-widest text-sm mb-4 block">Business Plan & Ideation</span>
+            <h2 class="text-5xl lg:text-7xl font-black serif mb-8">BasaKito <span class="hl">SuperApp</span></h2>
+            
+            <img src="💥𝐁𝐔𝐒𝐈𝐍𝐄𝐒𝐒 𝐂𝐀𝐒𝐄 𝐂𝐎𝐌𝐏𝐄𝐓𝐈𝐓𝐈𝐎𝐍 𝐈𝐘𝐑𝐄𝐅 𝟐𝟎𝟐𝟒 𝐈𝐒 𝐍𝐎𝐖 𝐎𝐏𝐄𝐍 𝐅𝐎.jpg" class="w-full rounded-2xl shadow-xl border border-gray-200 dark:border-gray-800 mb-12 object-cover object-top max-h-[500px]" alt="Basa Kito UI">
+
+            <div class="bg-gradient-to-r from-gray-100 to-gray-50 dark:from-zinc-900 dark:to-zinc-950 p-10 rounded-3xl mb-12 border-l-8 border-brand">
+                <p class="text-2xl font-light italic leading-relaxed">
+                    "Sebuah inovasi rancangan aplikasi (SuperApp) yang ditujukan untuk melestarikan bahasa lokal melalui model kemitraan strategis dan penjangkauan komunitas."
+                </p>
+                <div class="mt-8 pt-8 border-t border-gray-300 dark:border-gray-700">
+                    <span class="inline-block bg-brand text-black px-4 py-1 font-bold text-sm rounded-full mb-2">🏅 2nd Winner</span>
+                    <p class="text-sm font-bold opacity-70 uppercase tracking-widest">TEChampions Mini Competition (BPC) - May 2024</p>
+                </div>
+            </div>
+
+            <div class="prose prose-lg dark:prose-invert max-w-none font-light opacity-80">
+                <p>Dalam proyek kompetisi ini, saya memimpin penyusunan *Go-to-Market Strategy*, merumuskan model *partnership*, serta rencana sosialisasi kepada target komunitas agar aplikasi tidak hanya sekadar dibuat, melainkan juga diadopsi dan memberikan dampak sosial (sosial *impact*) yang nyata.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- DETAIL: LOGOFOLIO -->
+    <main id="detail-logofolio" class="page pt-32 px-6 pb-32 min-h-screen">
+        <div class="max-w-4xl mx-auto">
+            <button onclick="showPage('home-page')" class="mb-12 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-gray-300 dark:border-gray-700 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Portfolio
+            </button>
+            
+            <span class="text-brand font-bold uppercase tracking-widest text-sm mb-4 block">Graphic Design / Branding</span>
+            <h2 class="text-5xl lg:text-7xl font-black serif mb-8">Logo<span class="hl">folio.</span></h2>
+            
+            <p class="text-xl leading-relaxed font-light opacity-80 mb-10">
+                Berikut adalah arsip visual dari beberapa desain logo yang telah saya buat, merepresentasikan keunikan dan nilai inti dari masing-masing klien/project.
+            </p>
+
+            <img src="Logofolio.png" class="w-full rounded-2xl shadow-xl border border-gray-200 dark:border-gray-800 mb-12 object-contain bg-white" alt="Logofolio Collections">
+            
+            <div class="bg-gray-50 dark:bg-zinc-900 p-8 rounded-2xl">
+                <h4 class="font-bold text-xl mb-4 font-sans"><i class="fa-solid fa-palette text-brand mr-2"></i> Pendekatan Desain</h4>
+                <p class="opacity-80 font-light text-sm leading-relaxed">
+                    Setiap logo dirancang dengan mempertimbangkan prinsip dasar komunikasi visual: sederhana, relevan, mudah diingat, dan aplikatif. Saya percaya bahwa identitas visual (*branding*) yang kuat berawal dari logo yang mampu bercerita tanpa perlu teks panjang.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-10 text-center border-t border-gray-200 dark:border-gray-900 text-sm opacity-60">
+        <p>&copy; 2024 Dian Suryaning Ratri. Built for Impact.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const themeIcon = document.getElementById('theme-icon');
+            if (document.documentElement.classList.contains('dark')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+        });
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            }
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault(); 
+                const targetId = this.getAttribute('href');
+                const homePage = document.getElementById('home-page');
+                
+                if (!homePage.classList.contains('active')) {
+                    showPage('home-page');
+                    setTimeout(() => {
+                        const targetSection = document.querySelector(targetId);
+                        if (targetSection) {
+                            const yOffset = -80; // Sesuaikan jika Navbar menutupi (tinggi navbar)
+                            const y = targetSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                            window.scrollTo({top: y, behavior: 'smooth'});
+                        }
+                    }, 100);
+                } else {
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        const yOffset = -80;
+                        const y = targetSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                        window.scrollTo({top: y, behavior: 'smooth'});
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
